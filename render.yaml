@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: customer-churn-dashboard
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn churn_dashboard:server
+    healthCheckPath: /
+    plan: free
